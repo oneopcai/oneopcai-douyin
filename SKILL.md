@@ -1,7 +1,7 @@
 ---
 name: oneopcai-douyin
 version: 1.0.1
-description: "抖音工作台：扫码登录、账号诊断、对标账号、灵感收集、逐字稿获取、多账号管理。基于抖音官方 douyin-open-cli 1.0.12 与作者自研 OneOPCAI Clipper，把抖音数据变成可复用的素材与结论。用户说安装抖音官方CLI、登录抖音、诊断账号、找对标账号、收集灵感、拿视频文案/逐字稿、管理多个抖音账号时使用。"
+description: "抖音工作台：扫码登录、账号诊断、对标账号、灵感收集、逐字稿获取、多账号管理。基于抖音官方 douyin-open-cli 1.0.12 与作者自研 OneOPCAI Clipper，把抖音数据变成可复用的素材与结论。用户说安装抖音官方 douyin-open-cli、登录抖音、诊断账号、找对标账号、收集灵感、拿视频文案/逐字稿、管理多个抖音账号时使用。"
 metadata:
   author: "oneopcai"
   repository: "https://github.com/oneopcai/oneopcai-douyin"
@@ -15,9 +15,9 @@ metadata:
 
 **两套工具的分工（重要）**：
 - **抖音官方 douyin-open-cli 1.0.12**：仅保留 `auth`（登录）、`user favorites`（收藏）、`video list/parse/text`（自己的作品列表与文稿）。`search`、`comment`、`history`、`avatar`、`video publish/upload`、`user profile/likes` 已被官方移除或接口下线——不要调用，也不要承诺。
-- **作者自研 OneOPCAI Clipper**（本机工具链，桌面端 + Chrome 插件）：补官方 CLI 拿不到的数据——`profile` 采**对标账号主页作品 + 四项互动**，`download` 下视频，`comments` 导评论，`history` 查任务。抖音保持游客即可，不需要登录抖音。
+- **作者自研 OneOPCAI Clipper**（本机工具链，桌面端 + Chrome 插件）：补抖音官方 douyin-open-cli 拿不到的数据——`profile` 采**对标账号主页作品 + 四项互动**，`download` 下视频，`comments` 导评论，`history` 查任务。抖音保持游客即可，不需要登录抖音。
 
-需要"别人的账号数据""评论""视频文件"时走 Clipper，不要试图用官方 CLI 硬凑。
+需要"别人的账号数据""评论""视频文件"时走 Clipper，不要试图用抖音官方 douyin-open-cli 硬凑。
 
 `$SKILL_DIR` 是本文件所在目录，脚本在 `$SKILL_DIR/scripts/`，只用 Python 标准库。
 
@@ -31,7 +31,7 @@ metadata:
 
 | # | 玩法 | 用户怎么说 | 读哪份 |
 |---|---|---|---|
-| 1 | 安装与登录 | 「装抖音官方CLI」「登录抖音」 | `references/安装与登录.md` |
+| 1 | 安装与登录 | 「装抖音官方 douyin-open-cli」「登录抖音」 | `references/安装与登录.md` |
 | 2 | 账号诊断 | 「诊断我的账号」「看看我账号数据」「我收藏了什么」 | `references/账号诊断.md`（含收藏采集 `scripts/favorites.py`） |
 | 3 | 对标账号 | 「找对标账号」「分析这个账号」 | `references/对标账号.md`（Clipper profile + `scripts/import_profile.py`） |
 | 4 | 获取逐字稿 | 「拿这条视频文案」「提取逐字稿」 | `references/获取逐字稿.md` |
@@ -65,11 +65,11 @@ metadata:
 ## 硬规矩
 
 - **抖音官方 douyin-open-cli 只给事实，结论由你写**：四大数据、文稿、收藏列表是事实；"为什么爆""账号定位对不对"是你的分析，不要说成抖音官方 douyin-open-cli 的结论。
-- **官方 CLI 只用 1.0.12 实际存在的命令**：`auth` / `user favorites` / `video list|parse|text`。遇到用户要求搜索账号、读评论、看历史、配分身，如实说明官方 CLI 已移除这些能力，走 Clipper 或说明做不到，不要假装调用成功。
+- **抖音官方 douyin-open-cli 只用 1.0.12 实际存在的命令**：`auth` / `user favorites` / `video list|parse|text`。遇到用户要求搜索账号、读评论、看历史、配分身，如实说明抖音官方 douyin-open-cli 已移除这些能力，走 Clipper 或说明做不到，不要假装调用成功。
 - **采不到就标"未采集"，不要填 0 或编造**：缩写数字（如 28.1万）不参与精确计算；缺失字段不影响玩法上线，按"采到多少用多少"设计。
 - **区分账号类型**：用户可能是个人账号、公司账号，或两者都有。先问清或看资料判断，不要默认按个人号分析。
 - **所有数据按账号隔离**：每个操作账号一个 `<工作目录>/<alias>/` 目录，数据先按账号分层再按玩法分目录。工具脚本和已加载扩展的 `douyin-open-cli` 带 `--account <alias>`，产出标明来源账号。
-- **多账号用 Shell 扩展**：Bash/Zsh 加载 `scripts/activate-douyin.sh`，PowerShell 加载 `scripts/activate-douyin.ps1`。终端函数通过 `DOUYIN_OPEN_CLI_AUTH_DIR` 给官方 CLI 指定凭据目录。默认账号用 `default`，新增账号推荐 `second`、`third`。详见玩法 6。
+- **多账号用 Shell 扩展**：Bash/Zsh 加载 `scripts/activate-douyin.sh`，PowerShell 加载 `scripts/activate-douyin.ps1`。终端函数通过 `DOUYIN_OPEN_CLI_AUTH_DIR` 给抖音官方 douyin-open-cli 指定凭据目录。默认账号用 `default`，新增账号推荐 `second`、`third`。详见玩法 6。
 - **Shell 函数不跨命令存活**：Agent 工具每条命令可能新开 Shell，加载和执行必须写在同一条命令里：`source $SKILL_DIR/scripts/activate-douyin.sh && douyin-open-cli --account <别名> …`。
 - **新增账号**：先列出已有别名核对身份，再为确需新增的账号选空别名扫码。`user profile` 已下线，昵称由用户确认，身份用 `auth status` 的 OpenID 指纹核对。
 - **不能发作品**：1.0.12 已移除 `video publish` / `upload` / `upload-image`（1.0.1 有但服务端也受授权限制）。用户要发作品时如实说明 CLI 无此能力，引导用抖音端内或创作者工具。
