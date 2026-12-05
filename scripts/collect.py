@@ -113,51 +113,7 @@ def stats_of(video_info):
     }
 
 
-def video_get(vid):
-    d = call("video", "get", "--video-id", str(vid))
-    p = payload(d)
-    vi = p.get("VideoInfo") or {}
-    v = vi.get(str(vid)) or (next(iter(vi.values())) if vi else None)
-    return {
-        "visible": bool(v),
-        "not_exist": p.get("NotExistVideos") or [],
-        "info": stats_of(v) if v else {},
-    }
-
-
 def video_text(vid):
     d = call("video", "text", "--video-id", str(vid))
     p = payload(d)
     return p.get("high_quality_text") or ""
-
-
-def comments(vid, max_pages=100, page_size=50):
-    """分页拉一级评论，返回 (列表, total, 警告)。按 cid 去重。"""
-    all_c, seen = [], set()
-    token, total, dup = "0", None, 0
-    for _ in range(max_pages):
-        d = call("comment", "list", "--video-id", str(vid),
-                 "--page-size", str(page_size), "--page-token", str(token))
-        p = payload(d)
-        if total is None:
-            total = p.get("total")
-        cs = p.get("comments") or []
-        for c in cs:
-            cid = str(c.get("cid") or "")
-            if cid and cid in seen:
-                dup += 1
-                continue
-            seen.add(cid)
-            all_c.append({
-                "cid": cid, "text": c.get("text", ""),
-                "digg": c.get("digg_count", 0),
-                "reply_count": c.get("reply_count", 0),
-                "time": c.get("create_time"),
-            })
-        if not p.get("has_more") or not cs:
-            break
-        nxt = p.get("cursor")
-        if not nxt or str(nxt) == str(token):
-            break
-        token = str(nxt)
-    return all_c, total, dup
