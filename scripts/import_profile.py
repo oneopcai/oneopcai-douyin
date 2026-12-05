@@ -4,6 +4,9 @@
 Clipper 每次 profile 生成一个独立 JSON（不覆盖），本脚本把它转成按作品 ID 聚合的
 采集历史 samples.json——同一作品每次采集追加一条，不覆盖旧数据，可连成趋势线。
 
+兼容 0.2.2 与 0.2.3：0.2.3 新增 follower_count/total_liked/signature/avatar_url
+（账号级）与 duration_seconds（作品级），旧版快照这些字段为 null。
+
     python3 import_profile.py <Clipper快照.json> <输出目录> \
         --account <操作账号alias> --benchmark-id <对标账号抖音号>
 
@@ -78,6 +81,7 @@ def main():
             "title": v.get("title"),
             "pinned": v.get("pinned"),
             "create_time": v.get("create_time"),
+            "duration_seconds": v.get("duration_seconds"),  # 0.2.3 新增；部分作品为 null
             "digg": norm_stat(v.get("digg")),
             "comment": norm_stat(v.get("comment")),
             "collect": norm_stat(v.get("collect")),
@@ -89,14 +93,20 @@ def main():
         added += 1
 
     # 账号画像单独存一份，便于 profile.md 引用，也保留采集时间
+    # 0.2.3 起新增粉丝/获赞/简介/头像；旧版快照这些字段为 null，不覆盖已有值
     account_info = {
         "collected_at": snap.get("collected_at") or imported_at,
         "douyin_id": snap.get("douyin_id"),
         "nickname": snap.get("nickname"),
         "sec_uid": snap.get("sec_uid"),
+        "follower_count": norm_stat(snap.get("follower_count")),
+        "total_liked": norm_stat(snap.get("total_liked")),
+        "signature": snap.get("signature"),
+        "avatar_url": snap.get("avatar_url"),
         "works_total": (snap.get("coverage") or {}).get("works_total"),
         "status": snap.get("status"),
         "stop_reason": snap.get("stop_reason"),
+        "requested_count": snap.get("requested_count"),
         "source_file": os.path.basename(src),
     }
     data["account_info"] = account_info

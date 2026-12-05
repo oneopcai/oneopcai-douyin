@@ -13,7 +13,7 @@
 已移除或下线：`search`、`comment`、`history`、`avatar`、`video publish/upload`、`user profile/likes/follower-count`。**不能通过 CLI 发作品**，发布请用抖音端内或创作者工具。
 
 **作者自研 OneOPCAI Clipper**（补官方 CLI 拿不到的数据）：
-- `profile "<主页链接>" --count 20` — 对标账号主页作品 + 四项互动 + 抖音号 + 时间戳（游客态约 18-20 条首屏）
+- `profile "<主页链接>"` — 对标账号主页作品 + 四项互动 + 账号体量（粉丝/获赞/简介）+ 每条带时间戳。默认 18 条，`--count` 只接受 1-18（超过报用法错误）；0.2.3 起不再区分登录态，统一最多 18 条
 - `download` — 下载作品；`comments` — 导出评论；`history` — 任务记录
 
 ## 六个玩法
