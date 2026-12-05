@@ -1,33 +1,48 @@
 # oneopcai-douyin
 
-抖音工作台 Agent Skill。基于抖音官方 douyin-open-cli（`douyin-open-cli`）1.0.12 和作者自研 OneOPCAI Clipper，把抖音账号数据、公开视频内容变成可复用的诊断和结论。
+## 刷抖音刷出自己的 AI 选题库
 
-## 两套工具的能力边界
+**「一人AI突围」出品 · 普通人学 AI 的抖音玩法工作台**
 
-**抖音官方 douyin-open-cli 1.0.12**（2026-12-05 起收窄）：
+别人是怎么把一条视频做爆的？我自己发的视频到底哪里出了问题？看到好内容只会收藏，怎么变成自己的选题？
 
-- `auth` — 登录、授权状态、退出
-- `user favorites` — 收藏列表
-- `video list` / `video text` / `video parse` — 自己的作品列表（含四项互动）与文稿
+这个 Skill 把抖音变成你的 AI 学习素材库——不用爬虫、不用买数据，全部在本机完成。
 
-已移除或下线：`search`、`comment`、`history`、`avatar`、`video publish/upload`、`user profile/likes/follower-count`。**不能通过 CLI 发作品**，发布请用抖音端内或创作者工具。
+### 你能玩什么
 
-**作者自研 OneOPCAI Clipper**（补官方 CLI 拿不到的数据）：
-- `profile "<主页链接>"` — 对标账号主页作品 + 四项互动 + 账号体量（粉丝/获赞/简介）+ 每条带时间戳。默认 18 条，`--count` 只接受 1-18（超过报用法错误）；0.2.3 起不再区分登录态，统一最多 18 条
-- `download` — 下载作品；`comments` — 导出评论；`history` — 任务记录
+- **拆解对标账号**：挑一个你佩服的博主，看他靠什么内容起量、粉丝多少、什么标题套路、观众是"存起来"还是"吵起来"，下次做内容就有参照。
+- **攒一本选题灵感库**：把你收藏的视频、别人分享的链接、对标账号的爆款，自动归到一起，按作品 ID 整理，还能连成数据趋势线。
+- **一句话拿到视频文案**：想要的口播稿几秒钟拿全文，拿不到就走本机转写，不用手敲字幕。
+- **给自己的号做体检**：作品数据、互动结构、内容主线，看看下一步该往哪走。
+- **多个号一起管**：个人号、公司号凭据分开，数据不混。
+
+## 为什么需要搭配桌面端
+
+**抖音官方 douyin-open-cli 1.0.12** 新版下线了不少能力，这些已经不能用了：`search`（搜账号/搜作品）、`comment`（读评论）、`history`（观看/评论历史）、`avatar`（抖音AI分身）、`user profile` / `user likes`（账号资料与点赞）、`video publish` / `video upload`（发作品）。
+
+好消息是——配合「一人AI突围」自研的 **OneOPCAI Clipper 桌面端与浏览器插件**，这些玩法在本机依然能解锁：**对标账号主页快照**（作品、四项互动、粉丝/获赞/简介、每条带时间戳）、**视频下载**、**评论导出**。
+
+桌面端和浏览器插件需要自行下载安装：
+
+- **桌面端**：国内 [https://gitee.com/oneopcai/desktop](https://gitee.com/oneopcai/desktop) · 国外 [https://github.com/oneopcai/desktop](https://github.com/oneopcai/desktop)
+- **浏览器插件**：国内 [https://gitee.com/oneopcai/browser-extension](https://gitee.com/oneopcai/browser-extension) · 国外 [https://github.com/oneopcai/browser-extension](https://github.com/oneopcai/browser-extension)
+
+使用桌面端功能前，需要先登录 [agentschool.me](https://agentschool.me) 官方账号——**普通用户免费**。抖音保持游客状态即可，不需要登录抖音。
+
+基于**抖音官方 douyin-open-cli** 和这套配套 Skill，再结合我们提供的插件和桌面端程序，你可以在本机解锁上述更多有趣的玩法。
 
 ## 六个玩法
 
 | # | 玩法 | 说明 |
 |---|---|---|
 | 1 | 安装与登录 | 安装抖音官方 douyin-open-cli、扫码登录、登录态诊断 |
-| 2 | 账号诊断 | 用 video list 的四项互动数据出账号诊断报告；收藏采集 `favorites.py` |
-| 3 | 对标账号 | 用 Clipper profile 采对标账号主页作品，`import_profile.py` 转成采集历史 |
-| 4 | 获取逐字稿 | 用 video text 快速拿完整文案，必要时走本机转写 |
+| 2 | 账号诊断 | 用作品四项互动数据出账号诊断报告；采集自己的收藏夹 |
+| 3 | 对标账号 | 用桌面端快照对标主页作品，转成采集历史，拆解起量套路 |
+| 4 | 获取逐字稿 | 快速拿完整文案，必要时走本机转写 |
 | 5 | 灵感收集 | 收藏 + 对标账号 + 分享作品，按作品 ID 聚合成灵感库 |
-| 6 | 多账号管理 | 加载 Shell 扩展后用 `douyin-open-cli --account second …` 选择账号，凭据分别存放 |
+| 6 | 多账号管理 | 加载 Shell 扩展后用 `--account second` 选择账号，凭据分别存放 |
 
-**已移除的玩法**（历史版本见 tag `v1.0-cli-1.0.1`）：抖音AI分身（`avatar` 移除）。
+**已移除的玩法**（历史版本见 tag `v1.0-cli-1.0.1`）：抖音AI分身（抖音官方 douyin-open-cli 已移除 `avatar` 命令）。
 
 ## 设计原则
 
@@ -53,7 +68,7 @@ git clone https://github.com/oneopcai/oneopcai-douyin.git ~/.workbuddy/skills/on
 
 本仓库就是一个独立的 skill 产品，`SKILL.md` 在根目录，不需要额外的 `skills/` 包装层。
 
-需要多账号时，安装抖音官方 CLI 和 Python 3.8+，然后在当前终端加载仓库的 Shell 扩展。Windows PowerShell 用 `. ./scripts/activate-douyin.ps1`，macOS/Linux 的 Bash 或 Zsh 用 `source ./scripts/activate-douyin.sh`。在其他目录运行时，使用加载脚本的绝对路径。
+需要多账号时，安装抖音官方 douyin-open-cli 和 Python 3.8+，然后在当前终端加载仓库的 Shell 扩展。Windows PowerShell 用 `. ./scripts/activate-douyin.ps1`，macOS/Linux 的 Bash 或 Zsh 用 `source ./scripts/activate-douyin.sh`。在其他目录运行时，使用加载脚本的绝对路径。
 
 ```sh
 douyin-open-cli accounts list
@@ -61,7 +76,7 @@ douyin-open-cli --account second auth status
 douyin-open-cli --account second user favorites --count 1
 ```
 
-新终端需重新加载。新增的 `accounts list` 和 `--account` 由本仓库的终端函数解析，授权和查询由已安装的官方 CLI 执行。参见[多账号管理](references/多账号管理.md)。
+新终端需重新加载。新增的 `accounts list` 和 `--account` 由本仓库的终端函数解析，授权和查询由已安装的抖音官方 douyin-open-cli 执行。参见[多账号管理](references/多账号管理.md)。
 
 Windows PowerShell 若提示"未数字签名"拒绝加载脚本，先审阅本仓库脚本，再新开一个只对该进程放宽策略的 PowerShell：
 
@@ -92,7 +107,7 @@ oneopcai-douyin/
 
 ## 历史版本
 
-tag `v1.0-cli-1.0.1` 保存了 CLI 1.0.1 时代的版本（7 个玩法，含基于官方 CLI search 的旧版对标账号、抖音AI分身）。当前版本的对标/灵感玩法改用 Clipper profile，数据更全。需要查旧版资料时：
+tag `v1.0-cli-1.0.1` 保存了 CLI 1.0.1 时代的版本（7 个玩法，含基于旧版抖音官方 douyin-open-cli search 命令的对标账号、抖音AI分身）。当前版本的对标/灵感玩法改用 Clipper profile，数据更全。需要查旧版资料时：
 
 ```bash
 git show v1.0-cli-1.0.1:references/抖音AI分身.md
