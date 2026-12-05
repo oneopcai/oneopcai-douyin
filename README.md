@@ -11,7 +11,7 @@
 | 3 | 对标账号 | 复用诊断资料 + 用户需求，找对标账号并拆解 |
 | 4 | 灵感收集 | 分析自己点赞/收藏/转发的作品，也可处理别人分享的作品，产出选题灵感 |
 | 5 | 获取逐字稿 | 优先用官方 CLI 快速拿完整文案，必要时走本机转写 |
-| 6 | 抖音分身 | 配置 AI 分身需实名认证账号；支持官方托管与自建 Agent |
+| 6 | 抖音AI分身 | 配置抖音AI分身需实名认证账号；支持官方托管与自建 Agent |
 | 7 | 多账号管理 | 独立凭据目录实现多账号同时在线，数据分别诊断，合规的内容复用 |
 
 ## 设计原则
@@ -51,7 +51,7 @@ git clone https://github.com/oneopcai/oneopcai-douyin.git ~/.workbuddy/skills/on
 ```
 oneopcai-douyin/
 ├── SKILL.md              # 七玩法路由 + 硬规矩
-├── references/            # 每玩法一份说明 + 官方分身文档存档
+├── references/            # 每玩法一份说明（场景指南附官方链接）
 ├── scripts/               # Python 脚本
 └── experience/经验.md      # 接口真实行为与坑
 ```
