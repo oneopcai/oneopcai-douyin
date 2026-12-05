@@ -1,32 +1,39 @@
 # oneopcai-douyin
 
-抖音工作台 Agent Skill。基于抖音官方 douyin-open-cli（`douyin-open-cli`）1.0.12 和本机工具链，把抖音账号数据、公开视频内容变成可复用的诊断和结论。
+抖音工作台 Agent Skill。基于抖音官方 douyin-open-cli（`douyin-open-cli`）1.0.12 和作者自研 OneOPCAI Clipper，把抖音账号数据、公开视频内容变成可复用的诊断和结论。
 
-## 能力边界（1.0.12）
+## 两套工具的能力边界
 
-抖音官方 2026-12-05 起大幅收窄 CLI 能力，仅保留：
+**抖音官方 douyin-open-cli 1.0.12**（2026-12-05 起收窄）：
 
 - `auth` — 登录、授权状态、退出
 - `user favorites` — 收藏列表
-- `video list` / `video text` / `video parse` — 作品列表（含四项互动）与文稿
+- `video list` / `video text` / `video parse` — 自己的作品列表（含四项互动）与文稿
 
-已移除或下线：`search`、`comment`、`history`、`avatar`、`video publish/upload`、`user profile/likes/follower-count`。**不能通过 CLI 发作品**，发布请用抖音端内或创作者工具。相关玩法已从本版本移除，历史版本见 tag `v1.0-cli-1.0.1`。
+已移除或下线：`search`、`comment`、`history`、`avatar`、`video publish/upload`、`user profile/likes/follower-count`。**不能通过 CLI 发作品**，发布请用抖音端内或创作者工具。
 
-## 四个玩法
+**作者自研 OneOPCAI Clipper**（补官方 CLI 拿不到的数据）：
+- `profile "<主页链接>" --count 20` — 对标账号主页作品 + 四项互动 + 抖音号 + 时间戳（游客态约 18-20 条首屏）
+- `download` — 下载作品；`comments` — 导出评论；`history` — 任务记录
+
+## 六个玩法
 
 | # | 玩法 | 说明 |
 |---|---|---|
 | 1 | 安装与登录 | 安装抖音官方 douyin-open-cli、扫码登录、登录态诊断 |
-| 2 | 账号诊断 | 用 video list 的四项互动数据出账号诊断报告 |
-| 3 | 获取逐字稿 | 用 video text 快速拿完整文案，必要时走本机转写 |
-| 4 | 多账号管理 | 加载 Shell 扩展后用 `douyin-open-cli --account second …` 选择账号，凭据分别存放 |
+| 2 | 账号诊断 | 用 video list 的四项互动数据出账号诊断报告；收藏采集 `favorites.py` |
+| 3 | 对标账号 | 用 Clipper profile 采对标账号主页作品，`import_profile.py` 转成采集历史 |
+| 4 | 获取逐字稿 | 用 video text 快速拿完整文案，必要时走本机转写 |
+| 5 | 灵感收集 | 收藏 + 对标账号 + 分享作品，按作品 ID 聚合成灵感库 |
+| 6 | 多账号管理 | 加载 Shell 扩展后用 `douyin-open-cli --account second …` 选择账号，凭据分别存放 |
 
-**已移除的玩法**（历史版本见 tag `v1.0-cli-1.0.1`）：对标账号（`search` 移除）、灵感收集（互动历史接口下线）、抖音AI分身（`avatar` 移除）。
+**已移除的玩法**（历史版本见 tag `v1.0-cli-1.0.1`）：抖音AI分身（`avatar` 移除）。
 
 ## 设计原则
 
-- **事实与判断分离**：抖音官方 douyin-open-cli 给原始数据和文稿，分析结论由 Agent 按框架写。
-- **账号诊断是基础设施**：它整理的作品数据被逐字稿玩法复用。
+- **事实与判断分离**：工具给原始数据和文稿，分析结论由 Agent 按框架写。
+- **采到多少用多少**：采不到的字段标"未采集"，不填 0、不编造；缩写数字不参与精确计算。
+- **账号诊断是基础设施**：它整理的作品数据、收藏素材被对标和灵感玩法复用。
 - **兼容个人号与公司号**：玩法支持个人账号、企业账号或两者并存。
 - **不做灰色操作**：不批量评论、不刷量刷评。
 
@@ -69,7 +76,7 @@ AI 助手等每条命令新开 Shell 的环境，要把加载和执行写在同�
 | 能力 | 依赖 |
 |---|---|
 | 抖音官方 douyin-open-cli 1.0.12 | `douyin-open-cli`，扫码登录（见玩法 1 · 安装与登录） |
-| 下载视频与导出评论 | **OneOPCAI Clipper**（一人AI突围自研的抖音下载工具） |
+| 对标账号主页快照 / 下载视频 / 导出评论 | **OneOPCAI Clipper**（一人AI突围自研，`profile` 采对标作品，抖音保持游客即可） |
 | 本机转写 | media-* skills（一人AI突围自研的音视频转写工具链）+ 本机 ASR 模型 |
 | 脚本 | Python 3，只用标准库 |
 
@@ -77,7 +84,7 @@ AI 助手等每条命令新开 Shell 的环境，要把加载和执行写在同�
 
 ```
 oneopcai-douyin/
-├── SKILL.md              # 四玩法路由 + 硬规矩
+├── SKILL.md              # 六玩法路由 + 硬规矩
 ├── references/            # 每玩法一份说明
 ├── scripts/               # Python 脚本及 activate-douyin.sh / .ps1
 └── experience/经验.md      # 接口真实行为与坑
@@ -85,7 +92,7 @@ oneopcai-douyin/
 
 ## 历史版本
 
-tag `v1.0-cli-1.0.1` 保存了 CLI 1.0.1 时代的完整版本（7 个玩法，含对标账号、灵感收集、抖音AI分身）。需要时：
+tag `v1.0-cli-1.0.1` 保存了 CLI 1.0.1 时代的版本（7 个玩法，含基于官方 CLI search 的旧版对标账号、抖音AI分身）。当前版本的对标/灵感玩法改用 Clipper profile，数据更全。需要查旧版资料时：
 
 ```bash
 git show v1.0-cli-1.0.1:references/抖音AI分身.md
