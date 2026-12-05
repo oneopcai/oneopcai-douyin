@@ -24,14 +24,19 @@
 
 ## 安装
 
-把 `skills/oneopcai-douyin/` 放进你的 AI 助手技能目录：
+把仓库根目录（含 `SKILL.md`）整个放进你的 AI 助手技能目录，并把目录命名为 `oneopcai-douyin`：
 
 ```bash
-git clone https://github.com/oneopcai/oneopcai-douyin.git
-cp -r oneopcai-douyin/skills/oneopcai-douyin ~/.agents/skills/
+git clone https://github.com/oneopcai/oneopcai-douyin.git ~/.agents/skills/oneopcai-douyin
 ```
 
-WorkBuddy 用户放到 `~/.workbuddy/skills/`。
+WorkBuddy 用户：
+
+```bash
+git clone https://github.com/oneopcai/oneopcai-douyin.git ~/.workbuddy/skills/oneopcai-douyin
+```
+
+本仓库就是一个独立的 skill 产品，`SKILL.md` 在根目录，不需要额外的 `skills/` 包装层。
 
 ## 依赖
 
@@ -44,9 +49,9 @@ WorkBuddy 用户放到 `~/.workbuddy/skills/`。
 ## 目录结构
 
 ```
-skills/oneopcai-douyin/
+oneopcai-douyin/
 ├── SKILL.md              # 七玩法路由 + 硬规矩
-├── references/            # 每玩法一份说明
+├── references/            # 每玩法一份说明 + 官方分身文档存档
 ├── scripts/               # Python 脚本
 └── experience/经验.md      # 接口真实行为与坑
 ```
