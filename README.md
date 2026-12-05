@@ -42,7 +42,7 @@ git clone https://github.com/oneopcai/oneopcai-douyin.git ~/.workbuddy/skills/on
 
 | 能力 | 依赖 |
 |---|---|
-| 抖音官方 CLI 数据玩法 | `douyin-open-cli`，扫码登录（见玩法 1） |
+| 抖音官方 CLI 数据玩法 | `douyin-open-cli`，扫码登录（见玩法 1 · 安装与登录） |
 | 下载与本机转写 | **OneOPCAI Clipper**（一人AI突围自研的抖音下载工具）+ media-* skills（一人AI突围自研的音视频转写工具链）+ 本机 ASR 模型 |
 | 脚本 | Python 3，只用标准库 |
 
