@@ -20,7 +20,7 @@ metadata:
 ## 开工前
 
 1. 读 `$SKILL_DIR/experience/经验.md`——接口的真实行为和坑，与本文件冲突时以经验文件为准。
-2. 确认登录：`douyin-open-cli auth status`。未登录走玩法 1（安装与登录）。
+2. 确认目标账号和登录态。默认账号用 `douyin-open-cli auth status`。指定账号先在同一 Shell 加载玩法 7 的扩展，再用 `douyin-open-cli accounts list` 和 `douyin-open-cli --account <别名> auth status`。账号别名不明确时先查已有账号，确需新增才发二维码。
 3. 判断用户要哪个玩法，只读对应 reference，不要一次全读。
 
 ## 七个玩法
@@ -57,9 +57,10 @@ metadata:
 
 - **抖音官方 douyin-open-cli 只给事实，结论由你写**：四大数据（赞/评/藏/转）、文稿、评论、搜索结果是事实；"为什么爆""账号定位对不对"是你的分析，不要说成抖音官方 douyin-open-cli 的结论。
 - **区分账号类型**：用户可能是个人账号、公司账号，或两者都有。先问清或看资料判断，不要默认按个人号分析。
-- **所有数据按账号隔离**：每个操作账号一个 `<工作目录>/<alias>/` 目录，数据先按账号分层再按玩法分目录。所有脚本带 `--account <alias>`（直接调官方命令时用 `douyin-account.py <alias> ...`），产出带 `account` 字段标明来源。跨账号复用时在报告里注明来源账号，不要把不同账号的数据混算。
-- **多账号用隔离脚本**：`scripts/douyin-account.py <别名> <抖音官方 douyin-open-cli 命令>` 给每个别名独立凭据目录，多账号同时在线。不要直接 `auth logout`/`auth login` 挤掉已有账号。
-- **新增账号**：选新别名 → 扫码登录 → `user profile` 读回昵称 → 存入本机 `<工作目录>/accounts.json` 并确认别名。别名用小写英文/数字/连字符（中文昵称转拼音），数量不限。详见玩法 7。
+- **所有数据按账号隔离**：每个操作账号一个 `<工作目录>/<alias>/` 目录，数据先按账号分层再按玩法分目录。工具脚本和已加载扩展的 `douyin-open-cli` 带 `--account <alias>`，产出标明来源账号。跨账号复用时在报告里注明来源账号。
+- **多账号用 Shell 扩展**：PowerShell 加载 `scripts/activate-douyin.ps1`，Bash/Zsh 加载 `scripts/activate-douyin.sh`。终端函数通过 `DOUYIN_OPEN_CLI_AUTH_DIR` 给官方 CLI 指定凭据目录。默认账号用 `default`，新增账号推荐 `second`、`third`。详见玩法 7。
+- **Shell 函数不跨命令存活**：Agent 工具（WorkBuddy 等）每条命令可能新开 Shell，加载和执行必须写在同一条命令里：`source $SKILL_DIR/scripts/activate-douyin.sh && douyin-open-cli --account <别名> …`。未加载时官方 CLI 会拒绝 `--account`（`unknown flag`）而不是用默认账号执行，所以不会串号——但命令会失败，别误判成登录问题。
+- **新增账号**：先列出已有别名、核对目标身份，再为确需新增的账号选空别名扫码。完成后用同一别名核对 `auth status`。用仍可调用的资料接口或用户确认的 App 账号信息更新本机账号清单。
 - **写操作一律先给用户看内容再执行**：投稿、发评论、回评论、建分身、改人设、开通场景。`--yes` 是执行开关，不是用户确认。
 - **发布默认停在投稿前一步**；用户看过方案明确说发才发。
 - **代回评论前先查是否已回过**（`comment reply-list`）；涉及版权、钱、合作、隐私的不代回。
