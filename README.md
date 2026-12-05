@@ -92,7 +92,7 @@ AI 助手等每条命令新开 Shell 的环境，要把加载和执行写在同�
 |---|---|
 | 抖音官方 douyin-open-cli 1.0.12 | `douyin-open-cli`，扫码登录（见玩法 1 · 安装与登录） |
 | 对标账号主页快照 / 下载视频 / 导出评论 | **OneOPCAI Clipper**（一人AI突围自研，`profile` 采对标作品，抖音保持游客即可） |
-| 本机转写 | media-* skills（一人AI突围自研的音视频转写工具链）+ 本机 ASR 模型 |
+| 本机转写 | **[个人音视频工作台](https://github.com/oneopcai/personal-media-workspace)**（已开源，见下方说明） |
 | 脚本 | Python 3，只用标准库 |
 
 ## 目录结构
@@ -104,6 +104,33 @@ oneopcai-douyin/
 ├── scripts/               # Python 脚本及 activate-douyin.sh / .ps1
 └── experience/经验.md      # 接口真实行为与坑
 ```
+
+## 配套开源项目：个人音视频工作台
+
+对标账号、收藏的爆款都是**别人的作品**，抖音官方 douyin-open-cli 拿不到它们的文稿。要变成可拆解的文案，就得下载视频再做本机转写和精读——这一步交给「一人AI突围」开源的**个人音视频工作台**。
+
+**它可以：**
+- 本机转写：视频/音频 → 逐字稿 + SRT/VTT 字幕 + 字级时间戳
+- 智能精读：逐字稿 → 带摘要、章节、要点的精读页
+- 同步回放：字幕跳转、进度条高亮、音频波形定位的统一播放页
+- 音视频不上传，全程本机处理（仅首次下载公开模型权重需要联网）
+
+**仓库地址（两个平台同步）**
+- 国内 Gitee：[https://gitee.com/oneopcai/personal-media-workspace](https://gitee.com/oneopcai/personal-media-workspace)
+- 国外 GitHub：[https://github.com/oneopcai/personal-media-workspace](https://github.com/oneopcai/personal-media-workspace)
+
+**总入口**：装好之后从 [`skills/media-workspace/SKILL.md`](https://github.com/oneopcai/personal-media-workspace/blob/main/skills/media-workspace/SKILL.md) 进入——完整的「转写 → 精读 → 播放页」都从这里开始，转写、精读、对齐由它自动调度；模型准备按需交给 `media-model-setup`。
+
+**两者怎么串起来**（一条从采集到阅读的完整链路）：
+
+```
+抖音官方 douyin-open-cli  →  自己的作品数据、文稿、收藏
+OneOPCAI Clipper          →  对标主页快照、视频下载、评论导出
+个人音视频工作台            →  本机转写、智能精读、同步回放
+oneopcai-douyin Skill      →  把上面三步编排成玩法，产出诊断/对标/灵感库
+```
+
+两个仓库可以单独使用，也可以串成完整工作流。
 
 ## 历史版本
 
