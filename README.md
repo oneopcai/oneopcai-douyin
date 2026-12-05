@@ -10,7 +10,7 @@
 - `user favorites` — 收藏列表
 - `video list` / `video text` / `video parse` — 作品列表（含四项互动）与文稿
 
-已移除或下线：`search`、`comment`、`history`、`avatar`、`user profile/likes/follower-count`。相关玩法已从本版本移除，历史版本见 tag `v1.0-cli-1.0.1`。
+已移除或下线：`search`、`comment`、`history`、`avatar`、`video publish/upload`、`user profile/likes/follower-count`。**不能通过 CLI 发作品**，发布请用抖音端内或创作者工具。相关玩法已从本版本移除，历史版本见 tag `v1.0-cli-1.0.1`。
 
 ## 四个玩法
 
@@ -28,7 +28,6 @@
 - **事实与判断分离**：抖音官方 douyin-open-cli 给原始数据和文稿，分析结论由 Agent 按框架写。
 - **账号诊断是基础设施**：它整理的作品数据被逐字稿玩法复用。
 - **兼容个人号与公司号**：玩法支持个人账号、企业账号或两者并存。
-- **写操作保守**：投稿等写操作一律先给用户看内容；发布停在投稿前一步。
 - **不做灰色操作**：不批量评论、不刷量刷评。
 
 ## 安装
