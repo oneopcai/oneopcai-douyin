@@ -6,10 +6,11 @@
 import json
 import sys
 
-from collect import comments, video_get
+from collect import account_from_args, comments, video_get
 
 
 def main():
+    acct = account_from_args()
     vid = sys.argv[1]
     max_pages = 100
     if "--max-pages" in sys.argv:
@@ -19,6 +20,7 @@ def main():
     cs, total, dup = comments(vid, max_pages=max_pages)
     ratio = round(len(cs) / int(total) * 100, 1) if total else None
     print(json.dumps({
+        "account": acct,
         "id": vid,
         "api_visible": g["visible"],
         "authoritative_total": (g["info"].get("comment") if g["visible"] else None),

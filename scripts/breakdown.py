@@ -10,7 +10,7 @@ import sys
 import urllib.error
 import urllib.request
 
-from collect import call, comments, payload, video_get, video_text
+from collect import account_from_args, call, comments, payload, video_get, video_text
 
 
 def resolve(s):
@@ -41,12 +41,13 @@ def resolve(s):
 
 
 def main():
+    acct = account_from_args()
     vid = resolve(sys.argv[1])
     n = int(sys.argv[sys.argv.index("--comments") + 1]) if "--comments" in sys.argv else 60
 
     g = video_get(vid)
     if not g["visible"]:
-        print(json.dumps({"id": vid, "visible": False, "not_exist": g["not_exist"],
+        print(json.dumps({"account": acct, "id": vid, "visible": False, "not_exist": g["not_exist"],
                           "note": "作品对 API 不可见，文稿和四大数据拿不到"}, ensure_ascii=False, indent=1))
         return
 
@@ -55,6 +56,7 @@ def main():
     cs.sort(key=lambda c: -(c.get("digg") or 0))
 
     print(json.dumps({
+        "account": acct,
         "id": vid,
         "visible": True,
         **g["info"],
