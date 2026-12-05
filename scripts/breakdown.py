@@ -4,6 +4,7 @@
     python3 breakdown.py '<链接或口令或ID>' [--comments 100]
 输出 JSON 到 stdout。
 """
+import datetime
 import json
 import re
 import sys
@@ -47,7 +48,7 @@ def main():
 
     g = video_get(vid)
     if not g["visible"]:
-        print(json.dumps({"account": acct, "id": vid, "visible": False, "not_exist": g["not_exist"],
+        print(json.dumps({"account": acct, "collected_at": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds"), "id": vid, "visible": False, "not_exist": g["not_exist"],
                           "note": "作品对 API 不可见，文稿和四大数据拿不到"}, ensure_ascii=False, indent=1))
         return
 
@@ -57,6 +58,7 @@ def main():
 
     print(json.dumps({
         "account": acct,
+        "collected_at": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds"),
         "id": vid,
         "visible": True,
         **g["info"],
