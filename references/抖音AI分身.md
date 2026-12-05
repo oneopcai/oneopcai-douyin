@@ -11,8 +11,8 @@
 分身是建在特定抖音账号上的——所有 avatar 命令都要带账号别名，用当前操作账号的身份执行：
 
 ```sh
-python3 $SKILL_DIR/scripts/douyin-account.py <操作账号alias> avatar biz list
-python3 $SKILL_DIR/scripts/douyin-account.py <操作账号alias> avatar create --profile '<人设>' --yes
+douyin-open-cli --account <操作账号alias> avatar biz list
+douyin-open-cli --account <操作账号alias> avatar create --profile '<人设>' --yes
 ```
 
 不要直接调 `douyin-open-cli avatar ...`，否则会作用到默认登录态的账号。分身配置、人设、场景开关都随账号走，切换账号前先确认当前操作的是谁。
