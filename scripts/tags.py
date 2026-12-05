@@ -7,10 +7,11 @@ import datetime
 import json
 import sys
 
-from collect import call, payload
+from collect import account_from_args, call, payload
 
 
 def main():
+    acct = account_from_args()
     kw = sys.argv[1]
     days = 7
     count = 5
@@ -39,6 +40,7 @@ def main():
             "digg": (v.get("statistics") or {}).get("digg_count"),
         })
     print(json.dumps({
+        "account": acct,
         "keyword": kw,
         "days": days,
         "sample_count": len(rows),

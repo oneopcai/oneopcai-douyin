@@ -8,6 +8,7 @@
 """
 import json
 import subprocess
+import sys
 
 import os
 
@@ -19,9 +20,49 @@ _EXE_CANDIDATES = [
 ]
 EXE = next((p for p in _EXE_CANDIDATES if p != "douyin-open-cli" and os.path.isfile(p)), "douyin-open-cli")
 
+# 账号隔离：设置别名后，所有 CLI 调用经 douyin-account.py <别名> 转发，
+# 用该别名独立的凭据目录。默认 None = 直接用官方 CLI 的 default 登录态。
+_ACCOUNT = None
+
+
+def set_account(alias):
+    """设置后续所有 CLI 调用使用的账号别名（None/default = 官方默认登录态）。"""
+    global _ACCOUNT
+    _ACCOUNT = alias if alias and alias != "default" else None
+
+
+def account():
+    """当前账号别名（用于写进产出数据，标明来源）。"""
+    return _ACCOUNT or "default"
+
+
+def account_from_args(argv=None):
+    """从 argv 里取 --account <别名> 并设置；返回别名。各脚本入口调用一次。"""
+    argv = list(sys.argv[1:] if argv is None else argv)
+    alias = None
+    if "--account" in argv:
+        i = argv.index("--account")
+        if i + 1 < len(argv):
+            alias = argv[i + 1]
+            del argv[i:i + 2]
+        else:
+            raise SystemExit("--account 后需要一个别名")
+    set_account(alias)
+    # 从全局 sys.argv 移除 --account <别名>，让各脚本的位置参数解析不受影响
+    if "--account" in sys.argv:
+        i = sys.argv.index("--account")
+        del sys.argv[i:i + 2]
+    return account()
+
 
 def call(*args, timeout=120):
-    r = subprocess.run([EXE, *args], capture_output=True, text=True,
+    if _ACCOUNT:
+        # 经隔离脚本转发：python douyin-account.py <别名> <官方CLI命令>
+        wrapper = os.path.join(os.path.dirname(os.path.abspath(__file__)), "douyin-account.py")
+        cmd = [sys.executable, wrapper, _ACCOUNT, *args]
+    else:
+        cmd = [EXE, *args]
+    r = subprocess.run(cmd, capture_output=True, text=True,
                        encoding="utf-8", errors="replace", timeout=timeout)
     out = r.stdout or ""
     i = out.find("{")

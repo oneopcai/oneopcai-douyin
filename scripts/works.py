@@ -11,10 +11,11 @@ import json
 import os
 import sys
 
-from collect import call, payload, stats_of, video_get
+from collect import account_from_args, call, payload, stats_of, video_get
 
 
 def main():
+    acct = account_from_args()  # 已把 --account <别名> 从 sys.argv 移除
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "."
     os.makedirs(out_dir, exist_ok=True)
 
@@ -54,6 +55,7 @@ def main():
     total_digg = sum(w["digg"] or 0 for w in works)
     top3 = sum(w["digg"] or 0 for w in sorted(works, key=lambda x: -(x["digg"] or 0))[:3])
     summary = {
+        "account": acct,
         "date": today,
         "count": len(works),
         "total_digg": total_digg,
