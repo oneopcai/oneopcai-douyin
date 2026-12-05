@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""拆爆款：链接/口令/ID -> 元数据+四项互动+完整文稿+高赞评论。只读。
+"""拆作品：链接/口令/ID -> 作品 ID + 完整文稿。只读。
 
-    python3 breakdown.py '<链接或口令或ID>' [--comments 100]
+抖音官方 douyin-open-cli 1.0.12 起：
+- video text 可用（完整文稿）
+- video get / comment list 命令已移除，四大数据与评论不再从这里拿
+- 四大数据可用 works.py（自己的作品，video list 返回 StatisticsInfo）
+
+    python3 breakdown.py '<链接或口令或ID>' [--account <别名>]
+
 输出 JSON 到 stdout。
 """
 import datetime
@@ -11,7 +17,7 @@ import sys
 import urllib.error
 import urllib.request
 
-from collect import account_from_args, call, comments, payload, video_get, video_text
+from collect import account_from_args, video_text
 
 
 def resolve(s):
@@ -44,31 +50,19 @@ def resolve(s):
 def main():
     acct = account_from_args()
     vid = resolve(sys.argv[1])
-    n = int(sys.argv[sys.argv.index("--comments") + 1]) if "--comments" in sys.argv else 60
-
-    g = video_get(vid)
-    if not g["visible"]:
-        print(json.dumps({"account": acct, "collected_at": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds"), "id": vid, "visible": False, "not_exist": g["not_exist"],
-                          "note": "作品对 API 不可见，文稿和四大数据拿不到"}, ensure_ascii=False, indent=1))
-        return
 
     text = video_text(vid)
-    cs, total, dup = comments(vid, max_pages=max(1, n // 50 + 2))
-    cs.sort(key=lambda c: -(c.get("digg") or 0))
+    ts = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds")
 
     print(json.dumps({
         "account": acct,
-        "collected_at": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds"),
+        "collected_at": ts,
         "id": vid,
-        "visible": True,
-        **g["info"],
         "transcript": text,
-        "transcript_status": "ok" if text.strip() else "missing: 抖音没给这条生成文稿，只能按标题简介评论推测，要写明是推测",
+        "transcript_status": "ok" if text.strip() else
+            "missing: 抖音没给这条生成文稿，只能按标题推测，要写明是推测",
         "transcript_chars_no_links": len(re.sub(r"https?://\S+", "", text)),
-        "comment_total": total,
-        "comments_sampled": len(cs),
-        "comments_duplicate_skipped": dup,
-        "top_comments": cs[:30],
+        "note": "1.0.12 起视频四大数据与评论无法从 CLI 获取；四大数据仅自己的作品可用 works.py 拿",
     }, ensure_ascii=False, indent=1))
 
 

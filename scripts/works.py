@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""作品复盘：拉自己作品列表+逐条四大数据，出 CSV + summary + 当日快照。
+"""作品复盘：拉自己作品列表+四项互动，出 CSV + summary + 当日快照。
 
-    python3 works.py OUT_DIR
+    python3 works.py OUT_DIR [--account <别名>]
 
+抖音官方 douyin-open-cli 1.0.12 起 video list 已直接返回 StatisticsInfo（四项），
+不再需要逐条 video get（该子命令已移除）。
 口径：只有赞/评/藏/转，没有播放量、完播率、涨粉。
 """
 import csv
@@ -11,7 +13,7 @@ import json
 import os
 import sys
 
-from collect import account_from_args, call, payload, stats_of, video_get
+from collect import account_from_args, call, payload, stats_of
 
 
 def main():
@@ -26,12 +28,6 @@ def main():
     for a in items:
         s = stats_of(a.get("ItemInfo", {}))
         works.append(s)
-
-    # 逐条补全 StatisticsInfo（list 里没有四项数据）
-    for w in works:
-        g = video_get(w["id"])
-        if g["info"]:
-            w.update({k: g["info"][k] for k in ("digg", "comment", "share", "collect")})
 
     today = datetime.date.today().isoformat()
     snap_dir = os.path.join(out_dir, "snapshots")
