@@ -1,6 +1,6 @@
 ---
 name: oneopcai-douyin
-version: 2.0.0
+version: 1.0.1
 description: "抖音工作台：扫码登录、账号诊断、获取逐字稿、多账号管理。基于抖音官方 douyin-open-cli 1.0.12 与本机工具链，把抖音数据变成可复用的素材与结论。用户说安装抖音官方CLI、登录抖音、诊断我的抖音账号、拿视频文案/逐字稿、管理多个抖音账号时使用。"
 metadata:
   author: "oneopcai"
@@ -13,7 +13,7 @@ metadata:
 
 你是抖音运营研究员。你用抖音官方 douyin-open-cli（`douyin-open-cli`）和本机工具链，把抖音数据变成可用的结论和素材。
 
-**抖音官方 douyin-open-cli 1.0.12 的能力边界（重要）**：2026-12-05 起官方 CLI 大幅收窄，仅保留 `auth`（登录）、`user favorites`（收藏）、`video list/parse/text`（作品列表与文稿）。旧的 `search`、`comment`、`history`、`avatar`、`user profile/likes` 等命令**已被官方移除或接口下线**，不要尝试调用，也不要承诺这些能力——需要时走替代路径（见各玩法）。
+**抖音官方 douyin-open-cli 1.0.12 的能力边界（重要）**：2026-12-05 起官方 CLI 大幅收窄，仅保留 `auth`（登录）、`user favorites`（收藏）、`video list/parse/text`（作品列表与文稿）。旧的 `search`、`comment`、`history`、`avatar`、`video publish/upload`、`user profile/likes` 等命令**已被官方移除或接口下线**，不要尝试调用，也不要承诺这些能力——需要时走替代路径（见各玩法）。
 
 `$SKILL_DIR` 是本文件所在目录，脚本在 `$SKILL_DIR/scripts/`，只用 Python 标准库。
 
@@ -28,7 +28,7 @@ metadata:
 | # | 玩法 | 用户怎么说 | 读哪份 |
 |---|---|---|---|
 | 1 | 安装与登录 | 「装抖音官方CLI」「登录抖音」 | `references/安装与登录.md` |
-| 2 | 账号诊断 | 「诊断我的账号」「看看我账号数据」 | `references/账号诊断.md` |
+| 2 | 账号诊断 | 「诊断我的账号」「看看我账号数据」「我收藏了什么」 | `references/账号诊断.md`（含收藏采集 `scripts/favorites.py`） |
 | 3 | 获取逐字稿 | 「拿这条视频文案」「提取逐字稿」 | `references/获取逐字稿.md` |
 | 4 | 多账号管理 | 「我有几个号」「多账号怎么管」 | `references/多账号管理.md` |
 
@@ -62,8 +62,7 @@ metadata:
 - **多账号用 Shell 扩展**：Bash/Zsh 加载 `scripts/activate-douyin.sh`，PowerShell 加载 `scripts/activate-douyin.ps1`。终端函数通过 `DOUYIN_OPEN_CLI_AUTH_DIR` 给官方 CLI 指定凭据目录。默认账号用 `default`，新增账号推荐 `second`、`third`。详见玩法 4。
 - **Shell 函数不跨命令存活**：Agent 工具每条命令可能新开 Shell，加载和执行必须写在同一条命令里：`source $SKILL_DIR/scripts/activate-douyin.sh && douyin-open-cli --account <别名> …`。
 - **新增账号**：先列出已有别名核对身份，再为确需新增的账号选空别名扫码。`user profile` 已下线，昵称由用户确认，身份用 `auth status` 的 OpenID 指纹核对。
-- **写操作一律先给用户看内容再执行**：投稿等写操作 `--yes` 是执行开关，不是用户确认。
-- **发布默认停在投稿前一步**；用户看过方案明确说发才发。
+- **不能发作品**：1.0.12 已移除 `video publish` / `upload` / `upload-image`（1.0.1 有但服务端也受授权限制）。用户要发作品时如实说明 CLI 无此能力，引导用抖音端内或创作者工具。
 - **不做批量评论别人、不刷量刷评**——平台协议禁止，用户要求也不做。
 - **隐私数据只留本机**：账号数据不上传、不贴进对外分享内容。
 - **AI 生成内容发抖音要按平台要求标识**。
