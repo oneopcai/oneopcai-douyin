@@ -51,16 +51,23 @@ def main():
     acct = account_from_args()
     vid = resolve(sys.argv[1])
 
-    text = video_text(vid)
+    text, text_status = video_text(vid)
     ts = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds")
+
+    status_note = {
+        "ok": "",
+        "not_self": "video text 只能查自己的视频——这是别人账号的作品，拿不到文稿不是因为没有文稿",
+        "no_text": "该视频没有可用文稿（可能是纯音乐/纯画面），只能按标题推测，要写明是推测",
+        "error": "video text 调用失败，按实际错误说明，不要当成没有文稿",
+    }[text_status]
 
     print(json.dumps({
         "account": acct,
         "collected_at": ts,
         "id": vid,
         "transcript": text,
-        "transcript_status": "ok" if text.strip() else
-            "missing: 抖音没给这条生成文稿，只能按标题推测，要写明是推测",
+        "transcript_status": text_status,
+        "transcript_note": status_note,
         "transcript_chars_no_links": len(re.sub(r"https?://\S+", "", text)),
         "note": "1.0.12 起视频四大数据与评论无法从 CLI 获取；四大数据仅自己的作品可用 works.py 拿",
     }, ensure_ascii=False, indent=1))

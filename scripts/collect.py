@@ -114,6 +114,23 @@ def stats_of(video_info):
 
 
 def video_text(vid):
+    """拿完整文稿。返回 (文稿, 状态)：status 为 ok / not_self / no_text / error。
+
+    原始返回嵌套两层：data.err_no + data.data.high_quality_text。
+    payload() 会剥掉外层，这里直接读原始返回以保留 err_no（权限错误靠它区分）。
+    """
     d = call("video", "text", "--video-id", str(vid))
-    p = payload(d)
-    return p.get("high_quality_text") or ""
+    outer = d.get("data") if isinstance(d, dict) else {}
+    p = outer if isinstance(outer, dict) else {}
+    err_no = p.get("err_no")
+    if err_no not in (0, None):
+        msg = p.get("err_msg") or ""
+        # 28001007 + "只能查自己的视频" = 权限限制，不是视频没有文稿
+        if err_no == 28001007 and "只能查自己" in msg:
+            return "", "not_self"
+        if err_no == 28001007:
+            return "", "no_text"
+        return "", "error"
+    inner = p.get("data") if isinstance(p.get("data"), dict) else {}
+    text = inner.get("high_quality_text") or ""
+    return text, ("ok" if text.strip() else "no_text")
