@@ -20,15 +20,18 @@
 
 **抖音官方 douyin-open-cli 1.0.12** 新版下线了不少能力，这些已经不能用了：`search`（搜账号/搜作品）、`comment`（读评论）、`history`（观看/评论历史）、`avatar`（抖音AI分身）、`user profile` / `user likes`（账号资料与点赞）、`video publish` / `video upload`（发作品）。
 
-好消息是——配合「一人AI突围」自研的 **OneOPCAI Clipper 桌面端与浏览器插件**，这些玩法在本机依然能解锁：**对标账号主页快照**（作品、四项互动、粉丝/获赞/简介、每条带时间戳）、**视频下载**、**评论导出**。
+好消息是——配合「一人AI突围」自研的 **OneOPCAI Clipper 桌面端**，这些玩法在本机依然能解锁：**对标账号主页快照**（作品、四项互动、粉丝/获赞/简介、每条带时间戳）、**视频下载**、**评论导出**。
 
-桌面端需要自行下载安装。配套的浏览器插件已内置在桌面安装包里，运行 `setup` 后由桌面程序自动装进 Chrome，和桌面端一起装好：
+桌面端需要自行下载安装：
 
-- **桌面端（含配套浏览器插件）**：国内 [https://gitee.com/oneopcai/desktop](https://gitee.com/oneopcai/desktop) · 国外 [https://github.com/oneopcai/desktop](https://github.com/oneopcai/desktop)
+- 国内：[https://gitee.com/oneopcai/desktop](https://gitee.com/oneopcai/desktop)
+- 国外：[https://github.com/oneopcai/desktop](https://github.com/oneopcai/desktop)
+
+安装后运行一条 `setup` 命令即可，**所有配套组件由桌面程序自动安装和更新**，不需要手动配置任何东西。
 
 使用桌面端功能前，需要先登录 [agentschool.me](https://agentschool.me) 官方账号——**普通用户免费**。抖音保持游客状态即可，不需要登录抖音。
 
-基于**抖音官方 douyin-open-cli** 和这套配套 Skill，再结合我们提供的插件和桌面端程序，你可以在本机解锁上述更多有趣的玩法。
+基于**抖音官方 douyin-open-cli** 和这套配套 Skill，再结合我们提供的桌面端程序，你可以在本机解锁上述更多有趣的玩法。
 
 ## 六个玩法
 
@@ -90,7 +93,7 @@ AI 助手等每条命令新开 Shell 的环境，要把加载和执行写在同�
 | 能力 | 依赖 |
 |---|---|
 | 抖音官方 douyin-open-cli 1.0.12 | `douyin-open-cli`，扫码登录（见玩法 1 · 安装与登录） |
-| 对标账号主页快照 / 下载视频 / 导出评论 | **OneOPCAI Clipper**（一人AI突围自研，`profile` 采对标作品，抖音保持游客即可） |
+| 对标账号主页快照 / 下载视频 / 导出评论 | **OneOPCAI Clipper 桌面端**（一人AI突围自研，配套组件自动安装，抖音保持游客即可） |
 | 本机转写 | **[个人音视频工作台](https://github.com/oneopcai/personal-media-workspace)**（已开源，见下方说明） |
 | 脚本 | Python 3，只用标准库 |
 
@@ -124,7 +127,7 @@ oneopcai-douyin/
 
 ```
 抖音官方 douyin-open-cli  →  自己的作品数据、文稿、收藏
-OneOPCAI Clipper          →  对标主页快照、视频下载、评论导出
+OneOPCAI Clipper 桌面端   →  对标主页快照、视频下载、评论导出
 个人音视频工作台            →  本机转写、智能精读、同步回放
 oneopcai-douyin Skill      →  把上面三步编排成玩法，产出诊断/对标/灵感库
 ```
