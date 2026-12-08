@@ -22,10 +22,9 @@
 
 好消息是——配合「一人AI突围」自研的 **OneOPCAI Clipper 桌面端与浏览器插件**，这些玩法在本机依然能解锁：**对标账号主页快照**（作品、四项互动、粉丝/获赞/简介、每条带时间戳）、**视频下载**、**评论导出**。
 
-桌面端和浏览器插件需要自行下载安装：
+桌面端需要自行下载安装。配套的浏览器插件已内置在桌面安装包里，运行 `setup` 后由桌面程序自动装进 Chrome，和桌面端一起装好：
 
-- **桌面端**：国内 [https://gitee.com/oneopcai/desktop](https://gitee.com/oneopcai/desktop) · 国外 [https://github.com/oneopcai/desktop](https://github.com/oneopcai/desktop)
-- **浏览器插件**：国内 [https://gitee.com/oneopcai/browser-extension](https://gitee.com/oneopcai/browser-extension) · 国外 [https://github.com/oneopcai/browser-extension](https://github.com/oneopcai/browser-extension)
+- **桌面端（含配套浏览器插件）**：国内 [https://gitee.com/oneopcai/desktop](https://gitee.com/oneopcai/desktop) · 国外 [https://github.com/oneopcai/desktop](https://github.com/oneopcai/desktop)
 
 使用桌面端功能前，需要先登录 [agentschool.me](https://agentschool.me) 官方账号——**普通用户免费**。抖音保持游客状态即可，不需要登录抖音。
 
