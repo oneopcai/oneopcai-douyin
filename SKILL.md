@@ -15,7 +15,7 @@ metadata:
 
 **三套工具的分工（重要）**：
 - **抖音官方 douyin-open-cli 1.0.12**：仅保留 `auth`（登录）、`user favorites`（收藏）、`video list/parse/text`（自己的作品列表与文稿）。`search`、`comment`、`history`、`avatar`、`video publish/upload`、`user profile/likes` 已被官方移除或接口下线——不要调用，也不要承诺。
-- **作者自研 OneOPCAI Clipper**（本机工具链，桌面端 + Chrome 插件）：补抖音官方 douyin-open-cli 拿不到的数据——`profile` 采**对标账号主页作品 + 四项互动**，`download` 下视频，`comments` 导评论，`history` 查任务。抖音保持游客即可，不需要登录抖音。
+- **作者自研 OneOPCAI Clipper 桌面端**（本机工具链，配套组件由桌面程序自动安装维护，用户不需要单独配置）：补抖音官方 douyin-open-cli 拿不到的数据——`profile` 采**对标账号主页作品 + 四项互动**，`download` 下视频，`comments` 导评论，`history` 查任务。抖音保持游客即可，不需要登录抖音。
 - **个人音视频工作台**（已开源，本机转写精读）：别人作品的文稿拿不到时，用 Clipper 下载 mp4 后交给它做转写 + 精读 + 同步回放。
   - 国内 Gitee：https://gitee.com/oneopcai/personal-media-workspace
   - 国外 GitHub：https://github.com/oneopcai/personal-media-workspace
