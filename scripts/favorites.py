@@ -21,14 +21,18 @@ from collect import account_from_args, call, payload
 
 
 def fetch_page(count, max_time=None):
-    """拉一页收藏，返回 (items, cursor, has_more)。"""
+    """拉一页收藏，返回 (items, item_ids, cursor, has_more)。
+
+    官方接口偶发 Items 为空但 ItemIds 非空，ID 仍是有效收藏，不能静默漏掉。
+    """
     args = ["user", "favorites", "--count", str(count)]
     if max_time is not None:
         args += ["--max-time", str(max_time)]
     d = call(*args)
     p = payload(d)
     items = p.get("Items") or []
-    return items, p.get("Cursor"), bool(p.get("HasMore"))
+    ids = [str(x) for x in (p.get("ItemIds") or []) if str(x)]
+    return items, ids, p.get("Cursor"), bool(p.get("HasMore"))
 
 
 def main():
@@ -49,8 +53,9 @@ def main():
 
     all_items, seen = [], set()
     cursor, pages = None, 0
+    last_cursor = None
     while pages < 20:  # 防止异常 HasMore 导致死循环
-        items, cursor, has_more = fetch_page(count, cursor)
+        items, item_ids, cursor, has_more = fetch_page(count, cursor)
         pages += 1
         new = 0
         for it in items:
@@ -65,8 +70,23 @@ def main():
                 "create_time": base.get("CreateTime"),
             })
             new += 1
-        if not has_more or not cursor or new == 0:
+        # Items 为空但 ItemIds 非空时，ID 仍是有效收藏，先以占位记录保留
+        for fid in item_ids:
+            if fid in seen:
+                continue
+            seen.add(fid)
+            all_items.append({
+                "id": fid,
+                "title": "",
+                "create_time": None,
+                "details_missing": True,
+                "cursor_time_us": cursor,
+            })
+            new += 1
+        # 空页但 HasMore=true 且游标前进是正常分页，继续翻；游标不动才停
+        if not has_more or not cursor or cursor == last_cursor:
             break
+        last_cursor = cursor
         # 游标作为下一次的 --max-time（官方规则）
 
     record = {
