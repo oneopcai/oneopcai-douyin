@@ -1,7 +1,7 @@
 ---
 name: oneopcai-douyin
-version: 1.0.3
-description: "抖音运营工作台：基于抖音官方 douyin-open-cli 与 OneOPCAI Clipper，把账号数据、对标作品和收藏素材整理成可复用的诊断结论与内容素材。当用户要诊断自己的抖音号、拆解对标账号、整理灵感、拿视频文案/逐字稿或管理多个抖音账号时使用。"
+version: 1.0.4
+description: "抖音运营工作台：基于抖音官方 douyin-open-cli 与 OneOPCAI Clipper，把账号数据、对标作品和收藏素材整理成可复用的诊断结论与内容素材。当用户要安装抖音官方 douyin-open-cli、登录抖音，或诊断自己的抖音号、拆解对标账号、整理灵感、拿视频文案/逐字稿、管理多个抖音账号时使用。"
 metadata:
   author: "oneopcai"
   repository: "https://github.com/oneopcai/oneopcai-douyin"
