@@ -56,7 +56,13 @@
 
 ## 安装
 
-把仓库根目录（含 `SKILL.md`）整个放进你的 AI 助手技能目录，并把目录命名为 `oneopcai-douyin`：
+已安装 AgentSchool CLI 0.6.71+：
+
+```bash
+as skills install oneopcai-douyin
+```
+
+也可以手动把仓库根目录（含 `SKILL.md`）整个放进你的 AI 助手技能目录，并把目录命名为 `oneopcai-douyin`：
 
 ```bash
 git clone https://github.com/oneopcai/oneopcai-douyin.git ~/.agents/skills/oneopcai-douyin
