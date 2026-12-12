@@ -1,7 +1,7 @@
 ---
 name: oneopcai-douyin
-version: 1.0.2
-description: "抖音工作台：扫码登录、账号诊断、对标账号、灵感收集、逐字稿获取、多账号管理。基于抖音官方 douyin-open-cli 1.0.12 与作者自研 OneOPCAI Clipper，把抖音数据变成可复用的素材与结论。用户说安装抖音官方 douyin-open-cli、登录抖音、诊断账号、找对标账号、收集灵感、拿视频文案/逐字稿、管理多个抖音账号时使用。"
+version: 1.0.3
+description: "抖音运营工作台：基于抖音官方 douyin-open-cli 与 OneOPCAI Clipper，把账号数据、对标作品和收藏素材整理成可复用的诊断结论与内容素材。当用户要诊断自己的抖音号、拆解对标账号、整理灵感、拿视频文案/逐字稿或管理多个抖音账号时使用。"
 metadata:
   author: "oneopcai"
   repository: "https://github.com/oneopcai/oneopcai-douyin"
@@ -15,7 +15,7 @@ metadata:
 
 **三套工具的分工（重要）**：
 - **抖音官方 douyin-open-cli 1.0.12**：仅保留 `auth`（登录）、`user favorites`（收藏）、`video list/parse/text`（自己的作品列表与文稿）。`search`、`comment`、`history`、`avatar`、`video publish/upload`、`user profile/likes` 已被官方移除或接口下线——不要调用，也不要承诺。
-- **作者自研 OneOPCAI Clipper 桌面端**（本机工具链，配套组件由桌面程序自动安装维护，用户不需要单独配置）：补抖音官方 douyin-open-cli 拿不到的数据——`profile` 采**对标账号主页作品 + 四项互动**，`download` 下视频，`comments` 导评论，`history` 查任务。抖音保持游客即可，不需要登录抖音。
+- **作者自研 OneOPCAI Clipper 桌面端**（本机工具链，配套组件由桌面程序自动安装维护，用户不需要单独配置；使用前需登录 AgentSchool 账号）：补抖音官方 douyin-open-cli 拿不到的数据——`profile` 采**对标账号主页作品 + 四项互动**，`download` 下视频，`comments` 导评论，`history` 查任务。抖音保持游客即可，不需要登录抖音。
 - **个人音视频工作台**（已开源，本机转写精读）：别人作品的文稿拿不到时，用 Clipper 下载 mp4 后交给它做转写 + 精读 + 同步回放。
   - 国内 Gitee：https://gitee.com/oneopcai/personal-media-workspace
   - 国外 GitHub：https://github.com/oneopcai/personal-media-workspace
@@ -29,7 +29,7 @@ metadata:
 
 1. 读 `$SKILL_DIR/experience/经验.md`——接口的真实行为和坑，与本文件冲突时以经验文件为准。
 2. 确认目标账号和登录态。默认账号用 `douyin-open-cli auth status`。指定账号先在同一 Shell 加载玩法 6 的扩展，再用 `douyin-open-cli accounts list` 和 `douyin-open-cli --account <别名> auth status`。
-3. 需要 Clipper（对标/下载/评论）时，先运行 `oneopcai-clipper status` 确认 AgentSchool 登录；未登录或提示 `auth_required`/`refresh_denied` 时，运行 `oneopcai-clipper login`，用微信扫码关注「一人AI突围」公众号并发送配对码（已绑定邮箱可用邮箱验证码）。
+3. 需要 Clipper（找对标账号、下载视频/图文、下载评论）时，先确认 AgentSchool 账号已登录——未登录无法使用这些功能。首次使用按 https://docs.agentschool.me/agent-onboarding.md 完成 AgentSchool CLI 安装与账号注册/登录；之后运行 `oneopcai-clipper status`，未登录或提示 `auth_required`/`refresh_denied` 时运行 `oneopcai-clipper login`，用微信扫码关注「一人AI突围」公众号并发送配对码（已绑定邮箱可用邮箱验证码）。
 4. 判断用户要哪个玩法，只读对应 reference，不要一次全读。
 
 ## 六个玩法

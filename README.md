@@ -29,7 +29,7 @@
 
 安装后运行一条 `setup` 命令即可，**所有配套组件由桌面程序自动安装和更新**，不需要手动配置任何东西。
 
-使用桌面端功能前，先运行 `oneopcai-clipper login`，用微信扫码关注「一人AI突围」公众号并发送配对码完成登录/注册（已绑定邮箱的账号也可用邮箱验证码）——**普通用户免费**。遇到 `auth_required` / `refresh_denied` 时重跑同一条 login。抖音保持游客状态即可，不需要登录抖音。
+使用桌面端功能前，必须先登录 AgentSchool 账号。首次使用按 [Agent 一键入学](https://docs.agentschool.me/agent-onboarding.md) 完成 AgentSchool CLI 安装与账号注册/登录；随后运行 `oneopcai-clipper login`，用微信扫码关注「一人AI突围」公众号并发送配对码完成登录/注册（已绑定邮箱的账号也可用邮箱验证码）——**普通用户免费**。遇到 `auth_required` / `refresh_denied` 时重跑同一条 login。抖音保持游客状态即可，不需要登录抖音。
 
 基于**抖音官方 douyin-open-cli** 和这套配套 Skill，再结合我们提供的桌面端程序，你可以在本机解锁上述更多有趣的玩法。
 
@@ -93,7 +93,7 @@ AI 助手等每条命令新开 Shell 的环境，要把加载和执行写在同�
 | 能力 | 依赖 |
 |---|---|
 | 抖音官方 douyin-open-cli 1.0.12 | `douyin-open-cli`，扫码登录（见玩法 1 · 安装与登录） |
-| 对标账号主页快照 / 下载视频 / 导出评论 | **OneOPCAI Clipper 桌面端**（一人AI突围自研，配套组件自动安装，抖音保持游客即可） |
+| 对标账号主页快照 / 下载视频、图文 / 导出评论 | **OneOPCAI Clipper 桌面端**（一人AI突围自研，配套组件自动安装；使用前需登录 AgentSchool 账号，抖音保持游客即可） |
 | 本机转写 | **[个人音视频工作台](https://github.com/oneopcai/personal-media-workspace)**（已开源，见下方说明） |
 | 脚本 | Python 3，只用标准库 |
 
