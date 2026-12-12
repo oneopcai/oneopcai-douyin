@@ -62,6 +62,8 @@
 as skills install oneopcai-douyin
 ```
 
+命令会把文件装到 `~/.agentschool/skills/oneopcai-douyin`，并打印各 Agent 框架的复制目标；也可加 `--target <目录>` 指定安装根。
+
 也可以手动把仓库根目录（含 `SKILL.md`）整个放进你的 AI 助手技能目录，并把目录命名为 `oneopcai-douyin`：
 
 ```bash
