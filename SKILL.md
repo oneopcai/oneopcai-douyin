@@ -1,6 +1,6 @@
 ---
 name: oneopcai-douyin
-version: 1.0.6
+version: 1.0.7
 description: "抖音内容运营与 AI 学习工作台：基于抖音官方 douyin-open-cli 与 OneOPCAI Clipper，把账号、作品和收藏整理成可复用的运营结论与内容素材。当用户要安装抖音官方 douyin-open-cli、登录抖音，或做账号诊断与运营复盘、拆解对标、整理灵感、拿视频文案/逐字稿、管理多个抖音账号，或想通过抖音了解 AI 能做什么时使用。"
 metadata:
   author: "oneopcai"
@@ -29,7 +29,7 @@ metadata:
 
 1. 读 `$SKILL_DIR/experience/经验.md`——接口的真实行为和坑，与本文件冲突时以经验文件为准。
 2. 确认目标账号和登录态。默认账号用 `douyin-open-cli auth status`。指定账号先在同一 Shell 加载玩法 6 的扩展，再用 `douyin-open-cli accounts list` 和 `douyin-open-cli --account <别名> auth status`。
-3. 需要 Clipper（找对标账号、下载视频/图文、下载评论）时，先确认 AgentSchool 账号已登录——未登录无法使用这些功能。首次使用按 https://docs.agentschool.me/agent-onboarding.md 完成 AgentSchool CLI 安装与账号注册/登录；之后运行 `oneopcai-clipper status`，未登录或提示 `auth_required`/`refresh_denied` 时运行 `oneopcai-clipper login`，用微信扫码关注「一人AI突围」公众号并发送配对码（已绑定邮箱可用邮箱验证码）。
+3. 需要 Clipper（找对标账号、下载视频/图文、下载评论）时，先确认 AgentSchool 账号已登录——未登录无法使用这些功能。首次使用按 https://docs.agentschool.me/agent-onboarding.md 完成 AgentSchool CLI 安装与账号注册/登录；桌面端未安装时按同一文档第 5 节运行 `as tools install oneopcai-clipper`（CLI >= 0.6.72），按终端输出运行 `setup`。之后运行 `oneopcai-clipper status`，未登录或提示 `auth_required`/`refresh_denied` 时运行 `oneopcai-clipper login`，用微信扫码关注「一人AI突围」公众号并发送配对码（已绑定邮箱可用邮箱验证码）。
 4. 判断用户要哪个玩法，只读对应 reference，不要一次全读。
 
 ## 六个玩法
