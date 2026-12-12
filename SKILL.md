@@ -1,6 +1,6 @@
 ---
 name: oneopcai-douyin
-version: 1.0.1
+version: 1.0.2
 description: "抖音工作台：扫码登录、账号诊断、对标账号、灵感收集、逐字稿获取、多账号管理。基于抖音官方 douyin-open-cli 1.0.12 与作者自研 OneOPCAI Clipper，把抖音数据变成可复用的素材与结论。用户说安装抖音官方 douyin-open-cli、登录抖音、诊断账号、找对标账号、收集灵感、拿视频文案/逐字稿、管理多个抖音账号时使用。"
 metadata:
   author: "oneopcai"
@@ -29,7 +29,8 @@ metadata:
 
 1. 读 `$SKILL_DIR/experience/经验.md`——接口的真实行为和坑，与本文件冲突时以经验文件为准。
 2. 确认目标账号和登录态。默认账号用 `douyin-open-cli auth status`。指定账号先在同一 Shell 加载玩法 6 的扩展，再用 `douyin-open-cli accounts list` 和 `douyin-open-cli --account <别名> auth status`。
-3. 判断用户要哪个玩法，只读对应 reference，不要一次全读。
+3. 需要 Clipper（对标/下载/评论）时，先运行 `oneopcai-clipper status` 确认 AgentSchool 登录；未登录或提示 `auth_required`/`refresh_denied` 时，运行 `oneopcai-clipper login`，用微信扫码关注「一人AI突围」公众号并发送配对码（已绑定邮箱可用邮箱验证码）。
+4. 判断用户要哪个玩法，只读对应 reference，不要一次全读。
 
 ## 六个玩法
 
