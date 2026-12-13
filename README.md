@@ -53,7 +53,7 @@
 
 ## 安装
 
-已安装 AgentSchool CLI 0.6.71+：
+已安装 AgentSchool CLI（请使用最新版本）：
 
 ```bash
 as skills install oneopcai-douyin
