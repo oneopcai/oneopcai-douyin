@@ -19,6 +19,7 @@ metadata:
 - **个人音视频工作台**（已开源，本机转写精读）：别人作品的文稿拿不到时，用 Clipper 下载 mp4 后交给它做转写 + 精读 + 同步回放。
   - 国内 Gitee：https://gitee.com/oneopcai/personal-media-workspace
   - 国外 GitHub：https://github.com/oneopcai/personal-media-workspace
+  - 本机还没有时先取整个仓库（五个 `skills/media-*` 必须放在同一个父目录）：`git clone https://gitee.com/oneopcai/personal-media-workspace.git`，国外网络换 GitHub 地址。下一条的总入口就在克隆下来的仓库里。
   - **总入口 `skills/media-workspace/SKILL.md`**——完整的「转写 → 精读 → 播放页」都从这里开始，转写/精读/对齐由它自动调度，模型准备按需交给 `media-model-setup`。
 
 需要"别人的账号数据""评论""视频文件"时走 Clipper；需要"别人的作品文案"时，Clipper 下载 + 工作台转写精读。不要试图用抖音官方 douyin-open-cli 硬凑。

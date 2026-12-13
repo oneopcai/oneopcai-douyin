@@ -126,6 +126,14 @@ oneopcai-douyin/
 - 国内 Gitee：[https://gitee.com/oneopcai/personal-media-workspace](https://gitee.com/oneopcai/personal-media-workspace)
 - 国外 GitHub：[https://github.com/oneopcai/personal-media-workspace](https://github.com/oneopcai/personal-media-workspace)
 
+**怎么装**：把整个仓库取到本机（五个 Skill 必须放在同一个父目录，不要只取其中一个），再让 Agent 从总入口开始：
+
+```bash
+git clone https://gitee.com/oneopcai/personal-media-workspace.git
+```
+
+国外网络把地址换成 GitHub 的。环境要求（Python 3.11+、FFmpeg、首次联网下载模型）由你的 Agent 按工作台的 `media-model-setup` 准备。
+
 **总入口**：装好之后从 [`skills/media-workspace/SKILL.md`](https://github.com/oneopcai/personal-media-workspace/blob/main/skills/media-workspace/SKILL.md) 进入——完整的「转写 → 精读 → 播放页」都从这里开始，转写、精读、对齐由它自动调度；模型准备按需交给 `media-model-setup`。
 
 **两者怎么串起来**（一条从采集到阅读的完整链路）：
