@@ -22,7 +22,7 @@
 
 好消息是——配合「一人AI突围」自研的 **OneOPCAI Clipper 桌面端**，这些玩法在本机依然能解锁：**对标账号主页快照**（作品、四项互动、粉丝/获赞/简介、每条带时间戳）、**视频下载**、**评论导出**。
 
-桌面端安装与升级统一按 [Agent 一键入学](https://docs.agentschool.me/agent-onboarding.md) 第 5 节执行：运行 `as tools install oneopcai-clipper`（CLI >= 0.6.72），然后按终端输出运行 `setup`。**本文档不再维护桌面端下载链接**；所有官方安装包、版本与 SHA-256 由 `as tools` 的远端清单统一管理。
+桌面端安装与升级统一按 [Agent 一键入学](https://docs.agentschool.me/agent-onboarding.md) 第 5 节执行：运行 `as tools install oneopcai-clipper`，然后按终端输出运行 `setup`。**本文档不再维护桌面端下载链接**；所有官方安装包、版本与 SHA-256 由 `as tools` 的远端清单统一管理。
 
 安装后运行一条 `setup` 命令即可，**所有配套组件由桌面程序自动安装和更新**，不需要手动配置任何东西。
 
