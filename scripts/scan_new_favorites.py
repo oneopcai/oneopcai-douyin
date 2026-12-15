@@ -8,18 +8,18 @@
 
 用法示例：
     # 从已有 favorites.json 推断已知 ID 和最后游标（推荐）
-    python3 scan_new_favorites.py --account second \
-        --state ../second/interests/favorites.json \
-        --output ../second/interests/new.json
+    python3 scan_new_favorites.py --account <账号别名> \
+        --state <工作目录>/<账号别名>/interests/favorites.json \
+        --output <工作目录>/<账号别名>/interests/new.json
 
     # 只给时间戳断点（微秒），不依赖状态文件
-    python3 scan_new_favorites.py --account second --since 1765545426000000 \
+    python3 scan_new_favorites.py --account <账号别名> --since 1700000000000000 \
         --output new.json
 
     # 同时把新增图文作品下载到指定目录（已存在则跳过）
-    python3 scan_new_favorites.py --account second \
-        --state ../second/interests/favorites.json \
-        --download-notes --download-dir ../second/downloads \
+    python3 scan_new_favorites.py --account <账号别名> \
+        --state <工作目录>/<账号别名>/interests/favorites.json \
+        --download-notes --download-dir <工作目录>/<账号别名>/downloads \
         --output new.json
 
 输出 JSON 字段：
