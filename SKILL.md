@@ -1,6 +1,6 @@
 ---
 name: oneopcai-douyin
-version: 1.0.7
+version: 1.0.8
 description: "抖音内容运营与 AI 学习工作台：基于抖音官方 douyin-open-cli 与 OneOPCAI Clipper，把账号、作品和收藏整理成可复用的运营结论与内容素材。当用户要安装抖音官方 douyin-open-cli、登录抖音，或做账号诊断与运营复盘、拆解对标、整理灵感、拿视频文案/逐字稿、管理多个抖音账号，或想通过抖音了解 AI 能做什么时使用。"
 metadata:
   author: "oneopcai"
@@ -22,7 +22,7 @@ metadata:
   - 本机还没有时先取整个仓库（五个 `skills/media-*` 必须放在同一个父目录）：`git clone https://gitee.com/oneopcai/personal-media-workspace.git`，国外网络换 GitHub 地址。下一条的总入口就在克隆下来的仓库里。
   - **总入口 `skills/media-workspace/SKILL.md`**——完整的「转写 → 精读 → 播放页」都从这里开始，转写/精读/对齐由它自动调度，模型准备按需交给 `media-model-setup`。
 
-需要"别人的账号数据""评论""视频文件"时走 Clipper；需要"别人的作品文案"时，Clipper 下载 + 工作台转写精读。不要试图用抖音官方 douyin-open-cli 硬凑。
+需要"别人的账号数据""评论""视频文件"时走 Clipper；需要"别人的作品文案"时，Clipper 下载 + 工作台转写精读。不要试图用抖音官方 douyin-open-cli 硬凑。**图文作品也要用 Clipper 下载归档，但不加入个人音视频工作台**（工作台只处理 mp4）。
 
 `$SKILL_DIR` 是本文件所在目录，脚本在 `$SKILL_DIR/scripts/`，只用 Python 标准库。
 
@@ -38,7 +38,7 @@ metadata:
 | # | 玩法 | 用户怎么说 | 读哪份 |
 |---|---|---|---|
 | 1 | 安装与登录 | 「装抖音官方 douyin-open-cli」「登录抖音」 | `references/安装与登录.md` |
-| 2 | 账号诊断 | 「诊断我的账号」「看看我账号数据」「我收藏了什么」 | `references/账号诊断.md`（含收藏采集 `scripts/favorites.py`） |
+| 2 | 账号诊断 / 收藏增量扫描 | 「诊断我的账号」「看看我账号数据」「我收藏了什么」「继续上次收藏接着处理」 | `references/账号诊断.md`（全量采集 `scripts/favorites.py`）、`references/收藏增量扫描.md`（增量扫描 `scripts/scan_new_favorites.py`） |
 | 3 | 对标账号 | 「找对标账号」「分析这个账号」 | `references/对标账号.md`（Clipper profile + `scripts/import_profile.py`） |
 | 4 | 获取逐字稿 | 「拿这条视频文案」「提取逐字稿」 | `references/获取逐字稿.md` |
 | 5 | 灵感收集 | 「收集灵感」「分析我收藏的视频」 | `references/灵感收集.md` |
