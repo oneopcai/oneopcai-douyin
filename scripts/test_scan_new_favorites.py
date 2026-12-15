@@ -161,6 +161,46 @@ class ScanNewFavoritesTest(unittest.TestCase):
         self.assertEqual(jobs[0]["state"], "failed")
         self.assertIn("不是任务", jobs[0]["error"])
 
+    def test_download_notes_tracks_its_own_job_among_older_records(self):
+        # Clipper 的 history 新的在前；同一作品有旧记录时，按任务 ID 跟自己这一次
+        wid = NOTES[0]["id"]
+        old = {"id": "job-old", "workId": wid, "state": "delivered", "file": {"path": "old"}}
+        new = {"id": "job-new", "workId": wid, "state": "downloading"}
+        done = dict(new, state="delivered", file={"path": "new"})
+        polls = iter([[new, old], [done, old]])
+
+        def fake_call(clipper, args, timeout=120, allow_no_json=False):
+            return [new] if "download" in args else next(polls)
+
+        with mock.patch.object(snf, "clipper_call", side_effect=fake_call), \
+                mock.patch.object(snf.time, "sleep"):
+            jobs = snf.download_notes(NOTES[:1], "d", "c", 60, False, False)
+        self.assertEqual((jobs[0]["state"], jobs[0]["path"]), ("delivered", "new"))
+
+    def test_download_notes_one_shot_takes_the_newest_record(self):
+        wid = NOTES[0]["id"]
+        old = {"id": "job-old", "workId": wid, "state": "delivered", "file": {"path": "old"}}
+        new = {"id": "job-new", "workId": wid, "state": "delivered", "file": {"path": "new"}}
+
+        def fake_call(clipper, args, timeout=120, allow_no_json=False):
+            return None if "download" in args else [new, old]
+
+        with mock.patch.object(snf, "clipper_call", side_effect=fake_call), \
+                mock.patch.object(snf.time, "sleep"):
+            jobs = snf.download_notes(NOTES[:1], "d", "c", 60, True, True)
+        self.assertEqual((jobs[0]["job_id"], jobs[0]["state"], jobs[0]["path"]),
+                         ("job-new", "delivered", "new"))
+
+    def test_load_state_unreadable_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "favorites.json")
+            with open(p, "w", encoding="utf-8") as f:
+                f.write('{"history": [{"items": [')
+            with self.assertRaises(SystemExit) as caught:
+                load_state(p)
+            self.assertIn("--state 读不了", str(caught.exception))
+            self.assertIn("当成新增", str(caught.exception))
+
     def test_download_notes_timeout(self):
         def fake_call(clipper, args, timeout=120, allow_no_json=False):
             if "download" in args:

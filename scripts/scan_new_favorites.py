@@ -88,8 +88,14 @@ def load_state(path):
     known, since = set(), 0
     if not path:
         return known, since
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError) as e:
+        raise SystemExit(f"--state 读不了：{path}（{e}）。它可能在写入时被中断，修好再运行；"
+                         "去掉 --state 会把扫到的作品都当成新增。")
+    if not isinstance(data, dict):
+        raise SystemExit(f"--state 读不了：{path} 的内容不是一个 JSON 对象。")
     for rec in data.get("history", []):
         cursors, appended = [], False
         for it in rec.get("items") or []:
@@ -250,13 +256,13 @@ def download_notes(notes, download_dir, clipper, wait_seconds, force, pass_dir=T
             command = (["--dir", download_dir] if pass_dir else []) + ["download", url]
             submitted = clipper_call(clipper, command, timeout=wait_seconds, allow_no_json=True)
             if submitted is None:
-                # 单次运行只打印文本；从 history 按作品 ID 找回这个任务
+                # 单次运行只打印文本；从 history 找回这个任务。history 新的在前，取第一条
                 hist = clipper_call(clipper, ["history"], timeout=120)
                 matches = [x for x in (hist or [])
                            if str(x.get("workId")) == wid or wid in (x.get("permalink") or "")]
-                latest = matches[-1] if matches else {}
-                work_id = latest.get("workId") or wid
-                job_id = latest.get("id")
+                newest = matches[0] if matches else {}
+                work_id = newest.get("workId") or wid
+                job_id = newest.get("id")
             else:
                 items = submitted if isinstance(submitted, list) else [submitted]
                 if not items or not isinstance(items[0], dict):
@@ -281,10 +287,15 @@ def download_notes(notes, download_dir, clipper, wait_seconds, force, pass_dir=T
         if not isinstance(hist, list):
             error = "Clipper history 返回的不是任务列表"
             break
-        by_work = {str(x.get("workId")): x for x in hist}
+        # history 新的在前：同一作品有多条记录时按任务 ID 取，取不到再取最新的那条
+        by_id = {x.get("id"): x for x in hist}
+        by_work = {}
+        for x in hist:
+            by_work.setdefault(str(x.get("workId")), x)
         still = []
         for j in pending:
-            h = by_work.get(str(j.get("work_id"))) or {}
+            h = (by_id.get(j["job_id"]) if j.get("job_id") else None) \
+                or by_work.get(str(j.get("work_id"))) or {}
             state = h.get("state")
             if state in ("delivered", "failed", "cancelled"):
                 j["state"] = state
